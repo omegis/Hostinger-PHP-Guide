@@ -43,11 +43,11 @@ That's ~$25-30/month total for a small project.
 # 1. Install Claude Code (no Node.js needed)
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 2. Create your project and copy this guide in
-mkdir my-website && cd my-website
+# 2. Clone this guide as your project base
+git clone https://github.com/omegis/Hostinger-PHP-Guide.git my-website
+cd my-website
+rm -rf .git
 git init
-git clone https://github.com/omegis/Hostinger-PHP-Guide.git hostinger-php-guide
-cp hostinger-php-guide/CLAUDE.md ./CLAUDE.md
 
 # 3. Start Claude Code and tell it what to build
 claude
@@ -74,7 +74,11 @@ Claude Code reads the guide, plans the work, and builds it. You approve each ste
 | **05 MySQL Workflow** | Claude Code | Database creation, management, and backups |
 | **06 Security Checklist** | Claude Code | Hardening, OWASP protection, input validation |
 | **07 Troubleshooting** | Claude Code | Common issues and how to diagnose them |
-| **08 Coding Standards** | Claude Code | Code quality rules and behavioral guidelines |
+| **08 Coding Standards (Hub)** | Claude Code | Entry point — links to the 4 sub-docs below |
+| **08A Architecture Patterns** | Claude Code | SOLID, DRY, code organization, PHP 8.4 practices |
+| **08B Security & Performance** | Claude Code | Security-first coding, performance, error handling, testing |
+| **08C Workflow & Rules** | Claude Code | Documentation, git, Claude Code behavioral rules, skills |
+| **08D Frontend Design** | Claude Code | Typography, color, motion, layout, PHP frontend patterns |
 
 **Start with [00 Operator Guide](docs/00_OPERATOR_GUIDE.md)** — it's the only file written for humans. Everything else is for Claude Code to read automatically.
 

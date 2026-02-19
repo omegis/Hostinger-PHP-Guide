@@ -438,30 +438,54 @@ my-php-app/
 
 ```bash
 cat > .gitignore << 'EOF'
-# Secrets
+# Environment and secrets
 .env
+.env.local
+.env.*.local
 includes/config.php
 
-# Backups
+# Dependencies
+vendor/
+node_modules/
+
+# Logs and runtime
+logs/
+*.log
+
+# Backups and data dumps
 backups/
+*.sql
 
 # OS files
 .DS_Store
 Thumbs.db
+*.swp
+*.swo
+*~
 
 # IDE
 .idea/
 .vscode/
-*.swp
-*.swo
+*.sublime-project
+*.sublime-workspace
 
-# Dependencies
-vendor/
+# Build output
+dist/
+build/
 
-# Logs
-*.log
+# Uploads (user-generated content)
+public_html/uploads/
+
+# Cache
+cache/
+*.cache
+
+# Claude Code plans
+.claude/plans/
 EOF
 ```
+
+> **Note:** This template matches the authoritative version in [08C Workflow & Rules](08C_WORKFLOW_AND_RULES.md) Section 2.4. When in doubt, refer to that document for the latest `.gitignore` patterns.
 
 ### 7.6 Create a Starter index.php
 

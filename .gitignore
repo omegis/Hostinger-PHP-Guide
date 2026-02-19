@@ -1,4 +1,22 @@
+# OS files
 .DS_Store
+Thumbs.db
+
+# Editor swap files
 *.swp
 *.swo
 *~
+
+# IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Environment secrets (safety net)
+.env
+.env.local
+.env.*.local
+
+# Claude Code plans
+.claude/plans/

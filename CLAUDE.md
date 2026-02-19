@@ -1,5 +1,5 @@
 # PHP 8.4 on Hostinger - Claude Code Developer Manual
-**Version: 1.2.0 | Last Updated: 2026-02-13**
+**Version: 1.3.0 | Last Updated: 2026-02-18**
 
 Comprehensive reference for developing and deploying PHP 8.4 applications on Hostinger shared hosting using Claude Code CLI.
 
@@ -79,6 +79,17 @@ ssh myproject "/opt/alt/php84/usr/bin/php /usr/bin/composer install --no-dev --o
 
 ---
 
+## Version Compatibility
+
+This guide targets **PHP 8.4** on Hostinger shared hosting. When Hostinger upgrades to a newer PHP version:
+
+- **Check `php -v`** on the server to confirm the active version.
+- **Update the CLI path** — currently `/opt/alt/php84/usr/bin/php`. New versions follow the pattern `/opt/alt/phpXY/usr/bin/php`.
+- **Review deprecated features** — consult the [PHP migration guides](https://www.php.net/manual/en/appendices.php) for breaking changes.
+- **Architecture patterns are version-independent** — SOLID, DRY, security practices, and deployment workflows apply to any PHP version.
+
+---
+
 ## Documentation Index
 
 | # | File | Audience | Description |
@@ -91,7 +102,30 @@ ssh myproject "/opt/alt/php84/usr/bin/php /usr/bin/composer install --no-dev --o
 | 5 | [MySQL Workflow](docs/05_MYSQL_WORKFLOW.md) | Claude Code | Database setup, migrations, backups, restore procedures |
 | 6 | [Security Checklist](docs/06_SECURITY_CHECKLIST.md) | Claude Code | Production hardening, .htaccess templates, code security |
 | 7 | [Troubleshooting](docs/07_TROUBLESHOOTING.md) | Claude Code | Common issues by symptom with solutions |
-| 8 | [Coding Standards](docs/08_CODING_STANDARDS.md) | Claude Code | SOLID, DRY, security-first coding, Claude Code behavioral rules |
+| 8 | [Coding Standards Hub](docs/08_CODING_STANDARDS.md) | Claude Code | Entry point for coding standards (links to 08A-08D below) |
+| 8A | [Architecture Patterns](docs/08A_ARCHITECTURE_PATTERNS.md) | Claude Code | SOLID, DRY, code organization, PHP 8.4 modern practices |
+| 8B | [Security, Quality & Performance](docs/08B_SECURITY_QUALITY_PERFORMANCE.md) | Claude Code | Security-first coding, performance, error handling, testing |
+| 8C | [Workflow & Rules](docs/08C_WORKFLOW_AND_RULES.md) | Claude Code | Documentation, git, Claude Code rules, skill generation |
+| 8D | [Frontend Design](docs/08D_FRONTEND_DESIGN.md) | Claude Code | Typography, color, motion, layout, PHP frontend patterns |
+
+---
+
+## Context Loading Strategy
+
+**Which docs to read for a given task:**
+
+| Task | Read These Docs |
+|------|-----------------|
+| **Deploying files to Hostinger** | 03 SSH & Deployment, 02 Hostinger Environment |
+| **Writing PHP code / new feature** | 08A Architecture Patterns, 08B Security & Quality, 04 PHP 8.4 Development |
+| **Setting up a database** | 05 MySQL Workflow, 08B Security (Section 1) |
+| **Debugging an issue** | 07 Troubleshooting, 02 Hostinger Environment |
+| **Building a frontend / UI** | 08D Frontend Design, 08A Architecture (Section 3: Code Org) |
+| **Securing the application** | 06 Security Checklist, 08B Security & Quality |
+| **Committing / versioning** | 08C Workflow & Rules |
+| **First-time setup** | 00 Operator Guide (for human), 01 Getting Started (for Claude Code) |
+
+> **Tip:** You don't need to read all docs every session. Read CLAUDE.md (this file) first, then load only the docs relevant to the current task.
 
 ---
 
@@ -139,7 +173,7 @@ When building any frontend interface — HTML pages, forms, dashboards, admin pa
 
 This applies to ALL frontend output: PHP-rendered HTML pages, admin dashboards, email templates, login screens, error pages — every user-facing interface deserves intentional design.
 
-> **Install the skill globally:** The `frontend-design` plugin should be enabled in Claude Code settings for full skill integration. See [08_CODING_STANDARDS.md](docs/08_CODING_STANDARDS.md) Section 13 for the complete frontend design guide.
+> **Install the skill globally:** The `frontend-design` plugin should be enabled in Claude Code settings for full skill integration. See [08D Frontend Design](docs/08D_FRONTEND_DESIGN.md) for the complete frontend design guide.
 
 ---
 
@@ -149,4 +183,4 @@ When Claude Code discovers a new pattern or solves a novel problem:
 - **ALWAYS ask the user for permission** before creating a skill
 - Location: `.claude/skills/<skill-name>/SKILL.md`
 - Say: "I learned something useful about [X]. Want me to create a skill so I remember this for next time?"
-- See [08_CODING_STANDARDS.md](docs/08_CODING_STANDARDS.md) for the full skill creation guide
+- See [08C Workflow & Rules](docs/08C_WORKFLOW_AND_RULES.md) Section 4 for the full skill creation guide
